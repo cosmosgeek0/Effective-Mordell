@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\scope}[1]{\textbf{Scope.} #1\par\smallskip}
+\title{A two-prime certificate on a genus-17 curve}\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}\date{11 December 2026}\begin{document}\maketitle
+
+\scope{An explicit locally soluble curve, a specific geometric group of order 125, and a two-prime descent argument. The companion checker verifies branch smoothness and the finite-field obstruction. The global argument uses published CM torsion and standard etale descent, not a machine-checked cohomology computation. No general effectiveness or priority claim is made.}
+Set $q=241$, $a=1806613451$ and
+\begin{align*}
+B(t)&=(t^2+7)(t^2+241)(t^2-1687),\\
+h(t)&=a+\frac{q^3(t-1)}{B(t)}+\frac{17q^5(t^2-2)^3}{11B(t)}.
+\end{align*}
+Let $D$ be the smooth normalization of $y(1-y)=h(t)^5$. We recover the claim that $D$ is everywhere locally soluble, one adelic tuple survives all odd abelian descent tests, but a connected nonabelian torsor of geometric order $125$ excludes all adelic tuples (after allowing global twists).
+
+\section*{Geometry and local points}
+Write $T=11B$, $N=Th$. The hyperelliptic equation is $w^2=T(T^5-4N^5)$ via $w=T^3(2y-1)$. Its branch polynomial modulo 17 has degree 36, leading coefficient 9 and is squarefree, by the exact gcd in the checker. In particular $N,T$ are coprime, all poles are simple, and $D$ has genus 17. The map $D\to C_0:y(1-y)=x^5$ given by $x=h(t)$ has degree six.
+
+At 2 the squareclass $-7$ is a square; at 7 the class $-241$ is a square; over $\mathbb R$ use 1687. At every other prime except 241, the two unit classes $-7,-241$ or their product are squares in the local field. Each gives a pole and hence a local Weierstrass point. At 241, $-7$ is a nonsquare and $v_q(B(t))\le2$ for integral $t$; for nonintegral $t$ the poles in the formula for $h$ only improve integrality of the two corrections. Every projective $t$ therefore gives $h(t)\equiv90\pmod q$. We have $v_q(4a^5-1)=4$. Let $c\equiv90$ be the $q$-adic root of $4c^5=1$ with $c-a\in q^4\Z_q$. On the disk $t\equiv1$ the function $(h-c)/q^3$ has a simple root modulo $q$ (derivative $1/B(1)$). Hensel gives a Weierstrass point with $h=c$. At 11 the homogeneous numerator reduces to a nonzero multiple of $(t^2-2)^3$; it has no projective zero, so every $h(t)$ reduces to infinity. All these congruences are checked or follow directly from the displayed formula.
+
+For the hyperelliptic pencil class $H$, the map $D\to J_D$, $P\mapsto[2P-H]$, sends every Weierstrass point to zero. On the geometric abelian fundamental group it induces multiplication by two under the Abel--Jacobi identification. On any odd finite abelian quotient this is invertible. Thus all the chosen local Weierstrass points pass every odd abelian torsor test on $D$: after a single global twist of the corresponding torsor on the Jacobian its fiber at zero has a rational point. This argument includes nonconstant arithmetic coefficient actions.
+
+\section*{The specific group of order 125}
+Use the smooth Fermat quintic $A^5+B^5=C^5$. The two maps to $C_0$ are
+\[
+(AB/C^2,A^5/C^5),\qquad(-AC/B^2,-A^5/B^5).
+\]
+They are cyclic degree-five etale quotients, since the respective diagonal actions are free; the same holds over residue characteristics different from 5. Put $J=\Jac(C_0)$, $Q=(0,1)$, $\zeta=\zeta_5$, $\Pi=1-\zeta$, $T_5=J[5]$. The $\zeta$ action multiplies the $x$ coordinate by $\zeta$ and fixes $y$. The first deck generator $(A,B,C)\mapsto(\zeta A,\zeta^{-1}B,C)$ acts on the second image by $\zeta^3$ and fixes $Q$. Pull back the $[5]$ torsor along the second image minus $Q$. Over the first image this is a torsor (possibly disconnected) with geometric action $T_5\rtimes\mu_5$.
+
+Take the component through $((1:-1:0),0)$, rational over $\Q$. Its geometric translation subgroup is the index-five image of the geometric fundamental group under the second etale cover. It is invariant under the cyclotomic deck action and equals $\Pi T_5$, the unique invariant hyperplane: the cyclotomic Tate lattice is rank one over $\Z_5[\zeta]$, so $T_5$ is a single length-four module. The component stabilizer maps onto the first cyclic deck group and has order $5^4$. Quotient it by the stable line $\Pi^3T_5$; the kernel over $\mu_5$ is now $V=\Pi T_5/\Pi^3T_5$. The resulting order-$125$ group has nontrivial unipotent action on $V$; its commutator and center have order five, and it has exponent five (the ambient semidirect product has exponent five by the cyclotomic sum). The quotient need not be given a rational splitting for the twisting argument below. All constructions extend etale away from 5 using the smooth Fermat quotient and the prime-to-characteristic division cover. The pullback to $D$ stays geometrically connected since its degree-six map to $C_0$ is prime to 125.
+
+\section*{Global twisting constraints}
+A globally admissible twist must be unramified outside 5: at any other prime its class is represented by a fiber of the etale torsor on the proper good model of $C_0$. This remains true after pullback to $D$. Its projection to $H^1(\Q,\mu_5)$ is $5^e$ modulo fifth powers. At 241 every $D$-point reduces to $(x,y)=(90,1/2)$ in $C_0$, since $4\cdot90^5=1$ modulo 241. A first lift requires the fifth-power class of $1/2$, trivial there because $2^{48}=1$; $5^{48}=205$ modulo 241. Thus $e=0$ modulo five. By the cohomology exact sequence for the kernel $V$, a remaining twist has a representative in $H^1(\Q,V)$ unramified outside 5 (the group action and torsor are unramified there).
+
+Let $K=\Q(\zeta)$. Greenberg's theorem gives $J[\Pi^3]$ rational over $K$ for this Fermat quotient (as stated in Shu, Remark 2.1). Here $J[\Pi^3]=\Pi T_5$. The last line $\Pi^3T_5$ is rational over $\Q$: it is generated by a difference of rational branch points, of exact order five. Conjugating $\Pi$ multiplies the associated graded by the cyclotomic character $\chi$, so $V$ has characters $\chi^2,\chi^3$. Since the action factors through the group of order four it is semisimple. The class number of $K$ is one by Minkowski's bound. Its $5$-units modulo fifth powers have the three character lines $1,\chi,\chi^2$: the prime valuation, roots of unity, and the real fundamental unit $\epsilon=(1+\sqrt5)/2$. By Kummer duality the allowed elementary Galois quotient over $K$ has characters $\chi,1,\chi^3$. Inflation-restriction (degree four) gives precisely one global cohomology line in $V$, with image in its central line, represented by $\epsilon$. At 11 the two residues of $\epsilon$ are 4 and 8, neither a fifth power, so this line injects on restriction there.
+
+For clarity, at 11 the quotient coefficient group is constant: the prime splits in $K$, and its Frobenius acts trivially on $\Pi T_5$ by Greenberg's input. On the rank-one cyclotomic module this means that Frobenius minus one is divisible by $\Pi^3$; it acts trivially on the ambient quotient $T_5/\Pi^3T_5$ and on $\mu_5$. Hence a nonzero restricted $V$ cocycle cannot become a trivial class by conjugation in the order-125 group. Since the original fiber above infinity has the indicated rational lift, a twist admitting a point reducing to infinity at 11 must be locally trivial. All permitted points at 11 do so. Therefore only the trivial global twist can remain.
+
+\section*{The finite obstruction at 241}
+In the trivial first cover the five first lifts at 241 have second images $(m,-1)$, with $m^5=-2$. The exact residues are $108,188,209,221,238$. The model $v^2=1-4x^5$, $v=2y-1$, has 258 and 57918 points over $\F_{241}$ and $\F_{241^2}$. Hence $\#J(\F_{241})=62000=496\cdot125$. Using the monic-$u$ Mumford convention, Cantor arithmetic verifies for every such point $P$ that
+\[
+[496](P-Q)=(x^2,-1)\ne0.
+\]
+The checker also verifies that this class is killed by five. Frobenius commutes with the cyclotomic action; its difference from the identity has $\Pi$-valuation three by the order of the finite Jacobian. Therefore the 5-primary group is killed by five, and the Kummer map for division by five identifies $J(\F_q)/5J(\F_q)$ with $T_5/(\mathrm{Frob}-1)T_5=T_5/\Pi^3T_5$. The nonzero 5-primary components just computed obstruct division even after quotienting by $\Pi^3T_5$. No first sheet lifts in the trivial twist. Together the two primes exclude every global twist, so $D(\Q)=\varnothing$ despite the local points. Since a smaller 5-group is abelian, order 125 is minimal among geometric 5-group tests for this example.
+
+\section*{Prior work and verification scope}
+Recovered from the curve extract, lines 368--381. The odd-abelian torsion-packet precedent is Creutz--Viray--Voloch, \href{https://arxiv.org/abs/1711.00569}{arXiv:1711.00569}, Theorem 4.1 and Remark 4.4. The CM input is Greenberg, \emph{On the Jacobian variety of some algebraic curves}, Compositio Math. 42 (1980), 205--235, as quoted in Shu, \emph{Root numbers and Selmer groups for the Jacobian varieties of Fermat curves}, \href{https://arxiv.org/abs/1809.09285}{arXiv:1809.09285v5}, Remark 2.1, p.8 (verified in that source). These are standard external inputs; we have not re-proved Greenberg's theorem or formally verified the descent argument. The checker independently verifies only the displayed finite arithmetic and branch polynomial. In particular the computation of the five classes is a reusable local certificate even if a reader wishes to review the global twisting step separately.
+\par\medskip\textbf{Disclosure.} Substantial AI assistance (ChatGPT) was used in the original research record, mathematical review, drafting and computational replay. This is a recovery of a pre-existing argument, not a claim of priority or a general conjecture solution.\end{document}

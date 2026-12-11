@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\scope}[1]{\textbf{Scope.} #1\par\smallskip}
+\title{Exactly seven rational points in an explicit unbounded-genus family}\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}\date{11 December 2026}\begin{document}\maketitle
+
+\scope{A worked proof over $\Q$ using one published elliptic-curve group and integral-point list. The companion \texttt{check.py} replays the finite arithmetic, not the external Mordell--Weil computation. No assertion is made here over general number fields.}
+\textbf{Proposition.} Let $f(t)=t^3-t+1$. For every even $d\ge4$, put $q(t)=t^{d-3}f(t)$. The smooth projective curve
+\[
+C_d:\quad z^2=f(t)f(q(t))
+\]
+has genus $(3d+2)/2$ and exactly seven rational points: the point at infinity and $(t,z)=(a,\pm1)$ for $a=-1,0,1$.
+
+\textbf{Published input.} The elliptic curve $E:y^2=f(x)$ has $E(\Q)=\Z G$, $G=(1,1)$, and its integral $x$-coordinates are $-1,0,1,3,5,56$. This is the database record LMFDB 92.a1 (Cremona 92b1), checked against its equation, group and integral-point tables. We use completeness of this published input, not an empirical search.
+
+\section*{Reduction to two multiples on $E$}
+The polynomial $f$ is squarefree. Modulo 2, $q'=t^{d-4}$ and $f'(q)=q^2+1$. A common zero of $f(q)$ and its derivative would give $t=0$ or $q=1$, neither possible since $f(0)=f(1)=1$. Moreover $f(t)=0$ implies $q(t)=0$ and $f(q(t))=1$. Thus the branch polynomial is squarefree, of odd degree $3d+3$; this gives the stated genus and one point at infinity.
+
+At any denominator prime of $t$, $v(f(q(t)))=3d v(t)$ is even. At an integral prime where $f(t)$ vanishes in the residue field, $q(t)$ vanishes too, so $f(q(t))$ is a unit. Consequently a square product forces even valuations separately for both factors. If $f(t)<0$, then $t<-1$ and $q(t)>0$, so $f(q(t))>0$. Also $f$ has no rational zero. A square product therefore forces both factors to be positive rational squares. We may write $t=x(mG)$ and $q(t)=x(sG)$ for positive integers $m,s$ (negation does not change $x$).
+
+\section*{Uniform height and denominator bounds}
+For $x=a/b$ in lowest terms ($b>0$), let $h(x)=\log\max(|a|,b)$ and $H=\max(|a|,b)$. The duplication formula has numerator $(a^2+b^2)^2-8ab^3$ and denominator $4b(a^3-ab^2+b^3)$. The common divisor is at most 4 on $E(\Q)$: an odd common prime would force a multiple root of $f$; at the only possible prime 23 the root is 13 and $v_{23}(f(x))=1$, incompatible with the square condition. At 2 both odd inputs give numerator 4 modulo 8; otherwise the numerator is odd.
+Before cancellation the larger absolute value is between $H^4/2$ and $12H^4$. For the lower bound when $|x|\le1$ use $4f(x)>2$. For $|x|\ge1$, put $u=1/x$: the numerator divided by $a^4$ is $(1+u^2)^2-8u^3$ for $u\le0$ or $0\le u\le1/3$; for $1/3\le u\le1$ use the denominator $4u(1-u^2+u^3)$. The upper bound follows directly from the coefficients. Thus
+\[
+-\log8\le h(x(2P))-4h(x(P))\le\log12.
+\]
+Telescoping the canonical-height limit gives $|h(x(mG))-m^2c|\le(\log12)/3$, where $c=\lim_{k\to\infty}4^{-k}h(x(2^kG))$. The checked coordinate $x(16G)=-350701/265225$ gives $256c\ge\log350701-\log2$, so $c>1/22$.
+The denominator of $q(a/b)$ is exactly $b^d$ by monicity. If $|t|\le2$, use the denominator to bound its height below; otherwise $|q(t)|\ge(5/8)|t|^d$. The upper bound follows from its three coefficients. Hence
+\[
+-d\log2\le h(q(t))-d h(t)\le\log3,
+\qquad |s^2-dm^2|<48d.
+\]
+Write $x(mG)=A_m/B_m^2$ in lowest terms. Then $B_s=B_m^d$. For each prime $p\mid B_m$, both $m,s$ are multiples of the order of $G$ modulo the elliptic formal subgroup at $p$. The standard formal parameter $-x/y$ has valuation $v_p(B)$; for two multiples of the same formal-group point, their parameter valuations differ by the valuations of their multipliers. This holds also at 2 because this integral equation has no mixed $y$ terms (see Stoll, Appendix A.3, equation A.4, cited below). It follows that
+\[
+v_p(s)-v_p(m)=(d-1)v_p(B_m),\qquad B_m^{d-1}\mid s.
+\]
+
+\section*{Exhaustion of nonintegral coordinates}
+If $B_m\ge2$, the height bound gives $2^{d-1}\le s\le7m\sqrt d$. For even $d\ge4$, $2^{d-1}\ge d\sqrt d$, so $d\le7m$, $s<19m^{3/2}$ and $B_m^2\le s^{2/(d-1)}<8m$. For $m\ge30$ we have $H(t)>\exp(m^2/22)/3$. Since $f(t)>0$ forces $t>-3/2$, the numerator attaining this height is positive, and
+\[
+t>\frac{\exp(m^2/22)}{24m}>10000m^3.
+\]
+The last inequality holds at 30 and the ratio increases thereafter. In particular $q(t)>t\ge2$. Put $U(x)=\int_x^\infty dv/(2\sqrt{f(v)})$ on the positive real branch. For $x\ge2$, $x^{-1/2}\le U(x)\le2x^{-1/2}$, directly by bounding $f(v)$ between $v^3/4$ and $v^3$. The real period $\Omega>1$ by integrating over $v\ge1$; $E(\mathbb R)$ is connected. The equality $s(mG)=m(sG)$ forces a signed sum $\pm sU(t)\pm mU(q(t))$ to be a multiple of $\Omega$. Its absolute value is at most $2(s+m)/\sqrt t<1$. It cannot vanish since $s^2>d(m^2-48)>m^2$ and $U(q(t))<U(t)$. This excludes $m\ge30$.
+
+For $m\le29$, $s<30\sqrt d$ and $2^{d-1}\le s$ leave only $d=4,6$. The divisibility bound requires $B_m\le3$ for $d=4$ and $B_m\le2$ for $d=6$. Exact rational addition for $1\le m\le29$ gives the only nonintegral possibilities $x(6G)=1/4$, $x(7G)=-11/9$. For $d=4$, the values $f(q(t))$ reduce respectively to 6 modulo 11 and 30 modulo 31, both nonsquares. For $d=6$ only $1/4$ remains and its value reduces to 6 modulo 11. These checks are reproduced by the companion program. Thus $t$ is integral.
+
+On the published integral list, any $t\ge3$ gives $q(t)\ge75>56$; this cannot be another integral coordinate on $E$. The three other values $-1,0,1$ give $z=\pm1$. Together with infinity this proves the proposition.
+
+\section*{Provenance and boundaries}
+The original extract's section ``A complete rational-point list in unbounded genus'', lines 118--128, supplies the family and the height/denominator argument. The result is an explicit uniform example, not a new general point-finding method. The separate positive-density quadratic-field extension (lines 130--135) is not included: its local Selmer comparison has not been replayed. The closest already cited method is Checcoli--Veneziano--Viada, \emph{The explicit Mordell conjecture for families of curves}, with M. Stoll's Appendix A.3 (\href{https://arxiv.org/abs/1602.04097}{arXiv:1602.04097}, p.37). That work already gives denominator estimates for rank-one elliptic products. The specific uniform seven-point family is the retained contribution; no exhaustive priority claim is made. Published group and integral data: \href{https://www.lmfdb.org/EllipticCurve/Q/92/a/1}{LMFDB 92.a1}; \href{https://www.lmfdb.org/EllipticCurve/Q/Reliability}{database reliability notes}.
+\par\medskip\textbf{Disclosure.} Substantial AI assistance (ChatGPT) was used in the original research record, mathematical review, drafting and computational replay. This is a recovery of a pre-existing argument, not a claim of priority or a general conjecture solution.\end{document}

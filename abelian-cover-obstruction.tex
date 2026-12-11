@@ -1,0 +1,39 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\scope}[1]{\textbf{Scope.} #1\par\smallskip}
+\title{An explicit genus-two obstruction to abelian etale transfer}\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}\date{11 December 2026}\begin{document}\maketitle
+
+\scope{A geometric obstruction in every degree for one published curve. It concerns a single connected abelian Galois etale cover of that curve, not iterated nonabelian towers, and not arbitrary etale covers.}
+Let $K=\Q(\alpha)$, $\alpha^3+\alpha+1=0$, and let $C$ be the smooth projective model of $y^2=f(x)$ with
+\begin{align*}
+f(x)={}&x^6-1255129022x^5+213499328x^4-739544064x^3\\
+&-1479402560x^2+938024640x-486022320\\
+&+85534400\alpha+54644800\alpha^2.
+\end{align*}
+This input is due to Greicius and Landesman, Theorem 1.1, and is not claimed as a new curve. Their theorem gives full adelic $\operatorname{GSp}_4(\widehat{\Z})$ image on its Jacobian.
+
+\textbf{Proposition.} For every connected finite etale cover $Y\to C_{\overline K}$ whose geometric deck group is abelian and whose degree equals its deck group order, there is no nonconstant morphism $Y\to C_6$, where $C_6$ is the smooth curve $v^2=u^6-1$. The assertion is over the algebraic closure and therefore survives any finite field extension.
+
+\textbf{Proof.} At $\mathfrak p=(3,\alpha+2)$ the reduced sextic is
+\[
+\bar f=x^2(x^4-2x^3+2x^2+1).
+\]
+The quartic is squarefree and nonzero at zero; the stable special fiber is an irreducible one-node curve with elliptic normalization $E_0:v^2=x^4-2x^3+2x^2+1$. This normalization has five points over $\F_3$, counting its two points at infinity, so its trace is $-1$ and it is ordinary. These assertions are exactly the computations in \texttt{check.py}.
+
+For every $n>1$ the ordinary elliptic curve over the algebraically closed residue field admits a connected cyclic etale isogeny of degree $n$: use a cyclic prime-to-3 isogeny onto the normalization and, for the 3-power part, iterated Verschiebung from its Frobenius twist. Over the two branches of the node there are two free cyclic sets of $n$ points. Glue them by an equivariant bijection. This is a finite etale cyclic cover of the nodal special fiber, with one elliptic normalization and $n$ nodes. The equivalence of finite etale covers for a proper scheme over a henselian local ring and its closed fiber lifts it over the strict henselization. Its geometric generic fiber is connected, cyclic of degree $n$, genus $n+1$. The special fiber has toric Jacobian rank $n$ (the first Betti number of the dual graph). The base has toric rank 1. By the norm/pullback decomposition up to isogeny, the new Prym of dimension $n-1$ has toric rank $n-1$, hence totally toric reduction. This construction includes $n$ divisible by 3: it uses an etale cover of the actual nodal fiber, not prime-to-characteristic specialization of an arbitrary generic cover.
+
+The full adelic image acts transitively on primitive order-$n$ characters of the geometric abelianized fundamental group, by the symplectic action on $J(C)[n]$ and its dual. Thus any connected geometric cyclic degree-$n$ etale cover of $C$ is conjugate to the constructed one (identifying the cyclic deck group up to automorphism). Its new Prym has totally toric reduction at some conjugate place after a field of definition is chosen. This is an assertion for each cyclic cover separately, not a common reduction place for all of them.
+
+For a finite abelian deck group, the rational character idempotents decompose the Jacobian of $Y$ up to isogeny. The trivial part is $J(C)$; every nontrivial rational character part occurs in the new Prym of its cyclic quotient of order $n>1$. A totally toric abelian variety cannot have a positive-dimensional quotient of potentially good reduction at that place: toric rank is invariant under isogeny, additive on products and preserved after semistable base change. A nonzero good-reduction isogeny factor would contradict equality of toric rank and dimension. The original $J(C)$ is absolutely simple, since full adelic image gives full connected symplectic-similitude monodromy, whose commutant on the standard representation consists of scalars.
+
+Finally $J(C_6)$ is isogenous to two elliptic curves of $j=0$. For instance the quotient maps $(u,v)\mapsto(u^2,v)$ and $(u,v)\mapsto(-1/u^2,v/u^3)$ give $y^2=x^3-1$ and $y^2=x^3+1$; their pulled-back differentials span the two-dimensional space. These CM factors have potentially good reduction everywhere. A nonconstant map to $C_6$ would induce a surjection of Jacobians, hence a nonzero elliptic quotient of one of the above factors of $J(Y)$. The original simple surface and the nontrivial totally toric factors both exclude it. $\square$
+
+\textbf{Source and comparison.} Recovered from the final heading of the curve extract (lines 671--675). Greicius--Landesman, \emph{An explicit abelian surface with maximal Galois action}, \href{https://arxiv.org/abs/1804.00032}{arXiv:1804.00032v2}, Theorem 1.1, p.2, supplies the equation and adelic theorem; these are external inputs, not proved by our code. The lifting step is Stacks Project \href{https://stacks.math.columbia.edu/tag/0A48}{Tag 0A48}, Lemma 58.9.1. Poonen, \emph{Unramified covers of Galois covers of low genus curves}, \href{https://math.mit.edu/~poonen/papers/etale.pdf}{paper}, Remark 1.2 and introduction, describes general geometric transfers and their arithmetic field costs. The proposition restricts the cover class to abelian deck groups and does not contradict that broader construction.
+\par\medskip\textbf{Disclosure.} Substantial AI assistance (ChatGPT) was used in the original research record, mathematical review, drafting and computational replay. This is a recovery of a pre-existing argument, not a claim of priority or a general conjecture solution.\end{document}

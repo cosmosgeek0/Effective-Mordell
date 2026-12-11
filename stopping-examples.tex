@@ -1,0 +1,36 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\scope}[1]{\textbf{Scope.} #1\par\smallskip}
+\title{Two explicit limits of local arithmetic stopping tests}\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}\date{11 December 2026}\begin{document}\maketitle
+
+\scope{Two separate examples, each with a worked argument and exact arithmetic checker. Neither is a counterexample to effective Mordell or to full descent.}
+\section*{1. Arbitrary precision at a fixed finite set of primes}
+On $C:y^2=r^6-2$ the elliptic quotient $(r,y)\mapsto(r^2,y)$ lands on $E:Y^2=X^3-2$. Its point $R=(3,5)$ is nontorsion, since $x(2R)=129/100$ by exact addition and Nagell--Lutz. The second elliptic quotient
+\[
+(r,y)\mapsto(-2/r^2,2y/r^3)
+\]
+lands on $E':Y^2=X^3+4$. Its published rational group is $\{O,(0,2),(0,-2)\}$ (LMFDB 108.a2, Cremona 108a1). Therefore no rational affine point can occur: $r=0$ gives $y^2=-2$, and for any other finite $r$ the second image has nonzero finite $X$. The two rational points at infinity are all of $C(\Q)$.
+
+Let $S$ be any nonempty finite set of odd good primes of $E$. Choose a positive integer $M$ carrying $R$ into all their formal subgroups and set $n=M(\prod_{p\in S}p)^k$. At $nR$ the parameter $z=-X/Y$ tends to zero at all these primes, with $v_p(z)=k+O(1)$ by the formal group multiplication law. The identity
+\[
+z^2 X=1+\frac{2}{X^3-2}
+\]
+shows $z^2X$ is a square unit locally at every $p\in S$, once $k$ is sufficiently large. Each $nR$ has a local lift on $C$, and its coordinate approaches the infinity residue disks to unbounded precision. Yet no such multiple has a rational affine lift. The weighted precision sum grows as $\log n+O(1)$, while the canonical height of $nR$ grows as $n^2\hat h(R)$. The example separates local proximity on one quotient from a complete rational point list using another quotient.
+
+\section*{2. A fixed-prime closure does not determine global divisibility}
+Let $C:y^2=x^6+3$, $b=(1,2)$ and $J=\Jac(C)$. Its elliptic quotient maps are $(x^2,y)$ to $E_1:Y^2=X^3+3$ and $(3/x^2,3y/x^3)$ to $E_2:Y^2=X^3+9$. The two independent differential pullbacks give the usual degree-four product isogeny; the two cross compositions of pullback and norm are zero and each diagonal composition is multiplication by two. These follow from the two complementary involutions and their eigenspaces. At $b$ the two images are $Q_1=(1,2), Q_2=(3,6)$. At 5 both curves have six points on reduction, and the formal parameter of $6Q_i$ is 20 modulo 25. These exact computations are in the checker. In each one-dimensional formal subgroup this parameter has valuation one, so its integer multiples are dense by the formal logarithm. The prime-to-5 product isogeny transports this to the full formal subgroup of $J(\Q_5)$, using the two global pullback classes.
+
+Take $x=26$ and $y=\sqrt{26^6+3}$ chosen congruent to 2 modulo 25 in $\Q_5$. The radicand is the nonsquare integer 308915779 and is congruent to 4 modulo 25; Hensel gives the claimed local root. Thus $R=(26,y)$ is quadratic and $[R-b]$ belongs to the formal subgroup (indeed $R$ and $b$ agree modulo 25). It is in the 5-adic closure of $J(\Q)$, so for every finite 5-adic precision it agrees with a global Mordell--Weil class.
+
+Nevertheless no positive multiple of $[R-b]$ is rational over $\Q$. Its nontrivial field conjugation negates the first elliptic image of $R$, and fixes the image of $b$. If a positive multiple were rational, the first image of $R$ would be torsion. That image agrees with $Q_1$ modulo 25; multiplication by six therefore has the same nonzero formal parameter 20 modulo 25. The formal subgroup is torsion-free at 5. This is a contradiction. This example tests one coefficient prime only and does not rule out a simultaneous global test.
+
+\section*{Provenance}
+The two arguments are from the original curve extract, lines 262 and 304. The external complete group input for $E'$ is \href{https://www.lmfdb.org/EllipticCurve/Q/108/a/2}{LMFDB 108.a2}; the published nontorsion point on $E$ also appears at \href{https://www.lmfdb.org/EllipticCurve/Q/1728/o/3}{1728.o3}. The comparison with global divisibility is related to Dogra--Pandit, \href{https://arxiv.org/abs/2504.10155}{arXiv:2504.10155}, Theorem 1. The standard group/height facts are not new; the retained items are the exact explicit input examples and their separate conclusions.
+\par\medskip\textbf{Disclosure.} Substantial AI assistance (ChatGPT) was used in the original research record, mathematical review, drafting and computational replay. This is a recovery of a pre-existing argument, not a claim of priority or a general conjecture solution.\end{document}
